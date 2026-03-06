@@ -18,7 +18,7 @@ func main() {
 
 	// Запускаем сервер
 	if err := srv.HTTPServer.ListenAndServe(); err != nil {
-		logger.Fatal("Ошибка запуска сервера: ", err)
+		logger.Fatal("starting server error: ", err)
 	}
 
 }
