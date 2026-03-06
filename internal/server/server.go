@@ -8,13 +8,13 @@ import (
 	"github.com/Yandex-Practicum/go1fl-sprint6-final/internal/handlers"
 )
 
-// Server — структура сервера с логгером и http-сервером.
+// Server — структура сервера с логгером и http-сервером
 type Server struct {
 	Logger     *log.Logger
 	HTTPServer *http.Server
 }
 
-// NewServer создаёт новый сервер, http-роутер и регистрирует хендлеры.
+// NewServer создаёт новый сервер, http-роутер и регистрирует хендлеры
 func NewServer(logger *log.Logger) *Server {
 	// Создаём http-роутер (стандартный мультиплексор)
 	mux := http.NewServeMux()
