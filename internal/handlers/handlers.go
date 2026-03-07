@@ -1,7 +1,6 @@
 package handlers
 
 import (
-	"encoding/json"
 	"fmt"
 	"io"
 	"log"
@@ -85,14 +84,8 @@ func UploadHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Возвращаем результат конвертации
-	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 	w.WriteHeader(http.StatusOK)
-	response := map[string]string{
-		"message":  "Conversion successful!",
-		"result":   result,
-		"saved_to": outputFileName,
-	}
-	if err := json.NewEncoder(w).Encode(response); err != nil {
-		log.Printf("JSON encoding error: %v", err)
-	}
+	fmt.Fprint(w, result)
+
 }
