@@ -25,10 +25,25 @@ func AutoDetectAndConvert(input string) (string, error) {
 // Проверяем, является ли строка кодом Морзе
 func isMorse(s string) bool {
 	trimmed := strings.TrimSpace(s)
-	for _, r := range trimmed {
-		if r != '.' && r != '-' && r != ' ' && r != '/' && r != '\n' && r != '\r' && r != '\t' {
-			return false
-		}
+	if trimmed == "" {
+		return false
 	}
-	return true
+
+	// Для Морзе достаточно наличия двух основных символов: '.' или '-'
+	if !strings.ContainsAny(trimmed, ".-") {
+		return false
+	}
+
+	// Если встречается любой НЕдопустимый символ — это не код Морзе
+	hasIncorrect := strings.ContainsFunc(trimmed, func(r rune) bool {
+		switch r {
+		case '.', '-', ' ', '/', '\n', '\r', '\t':
+			return false
+		default:
+			return true
+		}
+	})
+
+	return !hasIncorrect
+
 }
